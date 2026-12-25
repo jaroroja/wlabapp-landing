@@ -1,7 +1,7 @@
 (function () {
     const cfg = window.WLAB_LANDING_CONFIG || {
         brandName: "WLab",
-        domain: "wlabapp.run",
+        domain: "jaroroja.github.io/wlabapp-landing",
         whatsappNumber: "584244105378",
         email: "wdatosca@gmail.com",
         demoUrl: "https://demo.wlabapp.run",
@@ -21,10 +21,10 @@
 
     // Configurar enlaces directos de WhatsApp
     const waGeneral = buildWhatsAppUrl(
-        "Hola, visité wlabapp.run y me interesa conocer más sobre WLab para mi laboratorio clínico."
+        "Hola, visité jaroroja.github.io/wlabapp-landing y me interesa conocer más sobre WLab para mi laboratorio clínico."
     );
     const waDemo = buildWhatsAppUrl(
-        "Hola, visité wlabapp.run y me gustaría coordinar una demostración en vivo de WLab."
+        "Hola, visité jaroroja.github.io/wlabapp-landing y me gustaría coordinar una demostración en vivo de WLab."
     );
 
     ["hero-whatsapp-btn", "footer-whatsapp-link", "float-whatsapp-btn"].forEach((id) => {
@@ -382,7 +382,7 @@
 
     function armarMensajeSolicitud(d) {
         return [
-            "Hola, quiero registrar mi laboratorio en WLab (wlabapp.run):",
+            "Hola, quiero registrar mi laboratorio en WLab (jaroroja.github.io/wlabapp-landing):",
             `• Laboratorio: ${d.laboratorio}`,
             `• Contacto: ${d.nombre}`,
             `• Ciudad: ${d.ciudad}`,

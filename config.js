@@ -1,10 +1,10 @@
 /**
- * Configuración comercial centralizada de WLab Landing (wlabapp.run)
+ * Configuración comercial centralizada de WLab Landing (jaroroja.github.io/wlabapp-landing)
  * Cambia estos valores cuando pases de pruebas locales a producción en el VPS.
  */
 window.WLAB_LANDING_CONFIG = {
     brandName: "WLab",
-    domain: "wlabapp.run",
+    domain: "jaroroja.github.io/wlabapp-landing",
     whatsappNumber: "584244105378",
     whatsappDisplay: "+58 424-4105378",
     email: "wdatosca@gmail.com",
@@ -14,7 +14,7 @@ window.WLAB_LANDING_CONFIG = {
     // Si true, el botón "Probar Demo" abre demoUrl directamente; si false, abre el modal guiado
     demoLive: false,
     // Endpoint de registro de solicitudes hacia el Panel de Gerencia SaaS (/api/saas/solicitudes).
-    // - En producción (GitHub Pages en wlabapp.run): colocar "https://api.wlabapp.run/api/saas/solicitudes"
+    // - En producción (GitHub Pages en jaroroja.github.io/wlabapp-landing): colocar "https://api.jaroroja.github.io/wlabapp-landing/api/saas/solicitudes"
     // - Si se deja en null: app.js lo autodetecta automáticamente cuando la landing corre en /landing/,
     //   a través del túnel Cloudflare (active_tunnel.json) o con backend local en localhost:3001.
     apiRegistroUrl: null,

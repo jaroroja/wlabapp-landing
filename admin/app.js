@@ -99,7 +99,7 @@
         dashboard: ["Resumen general", "Estado operativo de clientes, ingresos y base de datos."],
         laboratorios: ["Laboratorios clientes", "Alta, edición, emisión de licencias, suspensión y baja."],
         pagos: ["Pagos e ingresos", "Control bimonetario de suscripciones y renovación automática."],
-        solicitudes: ["Solicitudes landing", "Prospectos registrados desde wlabapp.run listos para activar."],
+        solicitudes: ["Solicitudes landing", "Prospectos registrados desde jaroroja.github.io/wlabapp-landing listos para activar."],
         actividad: ["Actividad de BD", "Volumen operativo y salud de tablas en MySQL."],
         usuarios: ["Usuarios y soporte", "Gestión de accesos locales y generador Challenge-Response."]
     };
