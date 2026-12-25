@@ -1,6 +1,6 @@
 # DESIGN.md — WLab Landing Page
 
-Sistema de diseño oficial para la landing page comercial de **WLab** (`jaroroja.github.io/wlabapp-landing`), construido bajo los lineamientos estrictos de la skill `diseno-app`.
+Sistema de diseño oficial para la landing page comercial de **WLab** (`wlabapp.com`), construido bajo los lineamientos estrictos de la skill `diseno-app`.
 
 ---
 
