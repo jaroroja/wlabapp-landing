@@ -40,7 +40,7 @@ window.WLAB_LANDING_CONFIG = {
         {
             id: "flujo",
             badge: "Flujo Principal",
-            duracion: "0:60",
+            duracion: "1:00",
             titulo: "De recepción a reporte clínico en 60 segundos",
             descripcion: "Ingreso rápido con teclado VFP, transcripción de resultados con cálculo automático de fórmulas (VLDL/LDL) y vista previa del reporte con firma y sello.",
             src: "videos/video1_flujo_completo.mp4",
