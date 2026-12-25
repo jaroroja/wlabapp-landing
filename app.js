@@ -27,7 +27,7 @@
         "Hola, visité jaroroja.github.io/wlabapp-landing y me gustaría coordinar una demostración en vivo de WLab."
     );
 
-    ["hero-whatsapp-btn", "footer-whatsapp-link", "float-whatsapp-btn"].forEach((id) => {
+    ["hero-whatsapp-btn", "footer-whatsapp-link", "float-whatsapp-btn", "faq-whatsapp-link"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.href = waGeneral;
     });
@@ -37,36 +37,70 @@
         if (el) el.href = waDemo;
     });
 
-    // Navbar con separación limpia al hacer scroll
+    // Navbar con separación y elevación limpia al hacer scroll
     const navbar = document.getElementById("navbar");
     if (navbar) {
         const updateNavbarScroll = () => {
-            navbar.classList.toggle("is-scrolled", window.scrollY > 24);
+            navbar.classList.toggle("is-scrolled", window.scrollY > 16);
         };
         updateNavbarScroll();
         window.addEventListener("scroll", updateNavbarScroll, { passive: true });
     }
 
-    // Menú móvil
+    // Menú móvil accesible
     const navToggle = document.getElementById("nav-toggle");
     const navLinks = document.getElementById("nav-links");
+    function closeMobileNav() {
+        if (!navToggle || !navLinks) return;
+        navLinks.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+    }
+
     if (navToggle && navLinks) {
-        navToggle.addEventListener("click", () => {
+        navToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
             const isOpen = navLinks.classList.toggle("is-open");
             navToggle.setAttribute("aria-expanded", String(isOpen));
         });
         navLinks.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => {
-                navLinks.classList.remove("is-open");
-                navToggle.setAttribute("aria-expanded", "false");
-            });
+            link.addEventListener("click", closeMobileNav);
+        });
+        document.addEventListener("click", (e) => {
+            if (!navLinks.classList.contains("is-open")) return;
+            if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                closeMobileNav();
+            }
         });
     }
 
-    // Escenario interactivo del Hero (pestañas + video + grilla VFP)
+    // Escenario interactivo del Hero (pestañas + video + grilla VFP + ISO + Caja)
     const stageTabs = document.querySelectorAll("[data-stage-tab]");
     const stagePanels = document.querySelectorAll("[data-stage-panel]");
     const heroVideo = document.getElementById("hero-preview-video");
+    const heroVideoToggle = document.getElementById("hero-video-toggle");
+    let heroUserPaused = false;
+
+    function syncHeroVideoToggle() {
+        if (!heroVideo || !heroVideoToggle) return;
+        const paused = heroVideo.paused;
+        heroVideoToggle.textContent = paused ? "Reanudar vista" : "Pausar vista";
+        heroVideoToggle.setAttribute("aria-pressed", String(paused));
+    }
+
+    if (heroVideo && heroVideoToggle) {
+        heroVideoToggle.addEventListener("click", () => {
+            if (heroVideo.paused) {
+                heroUserPaused = false;
+                heroVideo.play().catch(() => {});
+            } else {
+                heroUserPaused = true;
+                heroVideo.pause();
+            }
+            syncHeroVideoToggle();
+        });
+        heroVideo.addEventListener("play", syncHeroVideoToggle);
+        heroVideo.addEventListener("pause", syncHeroVideoToggle);
+    }
 
     stageTabs.forEach((tab) => {
         tab.addEventListener("click", () => {
@@ -82,16 +116,20 @@
                 panel.hidden = !active;
             });
             if (heroVideo) {
-                if (target === "video") {
+                if (target === "video" && !heroUserPaused) {
                     heroVideo.play().catch(() => {});
                 } else {
                     heroVideo.pause();
                 }
+                syncHeroVideoToggle();
             }
         });
     });
 
+    // Panel 2: Grilla VFP con barra de inspección de fórmulas en vivo
     const vfpDemoTable = document.getElementById("vfp-demo-table");
+    const vfpDetailTitle = document.getElementById("vfp-detail-title");
+    const vfpDetailFormula = document.getElementById("vfp-detail-formula");
     if (vfpDemoTable) {
         const rows = Array.from(vfpDemoTable.querySelectorAll("[data-vfp-row]"));
         let selectedIndex = 0;
@@ -100,6 +138,11 @@
             if (!rows.length) return;
             selectedIndex = Math.max(0, Math.min(idx, rows.length - 1));
             rows.forEach((row, i) => row.classList.toggle("is-selected", i === selectedIndex));
+            const activeRow = rows[selectedIndex];
+            if (activeRow && vfpDetailTitle && vfpDetailFormula) {
+                vfpDetailTitle.textContent = activeRow.getAttribute("data-detail-title") || "";
+                vfpDetailFormula.textContent = activeRow.getAttribute("data-detail-formula") || "";
+            }
         };
 
         rows.forEach((row, i) => {
@@ -126,6 +169,123 @@
         });
     }
 
+    // Panel 3: Control de Calidad ISO 15189 interactivo (Glucosa N1 / Creatinina N2)
+    const iqcSeries = {
+        glucosa: {
+            title: "Glucosa sérica (Control Nivel 1)",
+            desc: "Evaluación automática de reglas Westgard: 1-3s, 2-2s, R-4s, 4-1s y 10x.",
+            mean: "98,4 mg/dL",
+            sd: "2,1",
+            cv: "2,13%",
+            points: [
+                [85, 120], [150, 104], [215, 134], [280, 115], [345, 95], [410, 128],
+                [475, 148], [540, 118], [605, 76], [670, 112], [735, 130], [800, 121]
+            ],
+            alertIndex: 8,
+            alertLabel: "Aviso 1-2s"
+        },
+        creatinina: {
+            title: "Creatinina sérica (Control Nivel 2)",
+            desc: "Serie en control estadístico estable. Sin violaciones de reglas Westgard activas.",
+            mean: "3,42 mg/dL",
+            sd: "0,09",
+            cv: "2,63%",
+            points: [
+                [85, 132], [150, 119], [215, 124], [280, 110], [345, 129], [410, 116],
+                [475, 138], [540, 121], [605, 114], [670, 127], [735, 119], [800, 124]
+            ],
+            alertIndex: -1,
+            alertLabel: ""
+        }
+    };
+
+    const ljPolyline = document.getElementById("lj-polyline");
+    const ljPoints = document.getElementById("lj-points");
+    const ljAlert = document.getElementById("lj-alert");
+    const iqcTitle = document.getElementById("iqc-analyte-title");
+    const iqcDesc = document.getElementById("iqc-analyte-desc");
+    const iqcMean = document.getElementById("iqc-mean");
+    const iqcSd = document.getElementById("iqc-sd");
+    const iqcCv = document.getElementById("iqc-cv");
+    const iqcButtons = document.querySelectorAll("[data-iqc-series]");
+
+    function renderIqcSeries(key) {
+        const data = iqcSeries[key];
+        if (!data || !ljPolyline || !ljPoints || !ljAlert) return;
+
+        if (iqcTitle) iqcTitle.textContent = data.title;
+        if (iqcDesc) iqcDesc.textContent = data.desc;
+        if (iqcMean) iqcMean.textContent = data.mean;
+        if (iqcSd) iqcSd.textContent = data.sd;
+        if (iqcCv) iqcCv.textContent = data.cv;
+
+        ljPolyline.setAttribute("points", data.points.map((p) => `${p[0]},${p[1]}`).join(" "));
+
+        const svgNS = "http://www.w3.org/2000/svg";
+        ljPoints.innerHTML = "";
+        ljAlert.innerHTML = "";
+
+        data.points.forEach(([x, y], idx) => {
+            if (idx === data.alertIndex) {
+                const c = document.createElementNS(svgNS, "circle");
+                c.setAttribute("cx", String(x));
+                c.setAttribute("cy", String(y));
+                c.setAttribute("r", "6");
+                c.setAttribute("fill", "#f59e0b");
+                c.setAttribute("stroke", "#ffffff");
+                c.setAttribute("stroke-width", "2");
+                ljAlert.appendChild(c);
+
+                const t = document.createElementNS(svgNS, "text");
+                t.setAttribute("x", String(x - 28));
+                t.setAttribute("y", String(y - 18));
+                t.setAttribute("fill", "#fcd34d");
+                t.setAttribute("font-size", "12");
+                t.setAttribute("font-weight", "600");
+                t.textContent = data.alertLabel;
+                ljAlert.appendChild(t);
+                return;
+            }
+            const c = document.createElementNS(svgNS, "circle");
+            c.setAttribute("cx", String(x));
+            c.setAttribute("cy", String(y));
+            c.setAttribute("r", "5");
+            ljPoints.appendChild(c);
+        });
+    }
+
+    renderIqcSeries("glucosa");
+    iqcButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-iqc-series");
+            iqcButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+            renderIqcSeries(key);
+        });
+    });
+
+    // Panel 4: Simulador interactivo de tasa BCV en Caja bimonetaria
+    const cajaTasaInput = document.getElementById("caja-tasa-input");
+    const cajaUsdNodes = document.querySelectorAll("[data-usd]");
+    const bsFormatter = new Intl.NumberFormat("es-VE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    function updateCajaConversion() {
+        if (!cajaTasaInput) return;
+        const rate = parseFloat(cajaTasaInput.value);
+        if (!Number.isFinite(rate) || rate <= 0) return;
+        cajaUsdNodes.forEach((node) => {
+            const usd = parseFloat(node.getAttribute("data-usd") || "0");
+            node.textContent = `Bs ${bsFormatter.format(usd * rate)}`;
+        });
+    }
+
+    if (cajaTasaInput) {
+        updateCajaConversion();
+        cajaTasaInput.addEventListener("input", updateCajaConversion);
+    }
+
     // Gestión de modales
     const modalRegistro = document.getElementById("modal-registro");
     const modalDemo = document.getElementById("modal-demo");
@@ -137,6 +297,7 @@
         if (!modalEl) return;
         modalEl.classList.add("is-open");
         modalEl.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
     }
 
     function closeAllModals() {
@@ -145,6 +306,7 @@
             m.classList.remove("is-open");
             m.setAttribute("aria-hidden", "true");
         });
+        document.body.style.overflow = "";
         if (videoPlayerStage) {
             videoPlayerStage.innerHTML = "";
         }
@@ -162,7 +324,10 @@
     });
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeAllModals();
+        if (e.key === "Escape") {
+            closeAllModals();
+            closeMobileNav();
+        }
     });
 
     // Botones "Probar Demo"
@@ -170,8 +335,6 @@
     const btnIrDemo = document.getElementById("btn-ir-demo");
     const demoStatusNote = document.getElementById("demo-status-note");
 
-    // Si la landing se sirve integrada en el mismo servidor WLab (/landing/),
-    // apuntamos el demo automáticamente al mismo origen (ideal para 1 solo túnel Cloudflare).
     const isHostedInWlab = window.location.pathname.startsWith("/landing");
     const urlParams = new URLSearchParams(window.location.search);
     const queryDemoUrl = (urlParams.get("demoUrl") || "").trim();
@@ -199,8 +362,6 @@
 
     aplicarDemoUrlUI();
 
-    // Si la landing corre fuera de /landing/ (por ejemplo en localhost:8080 o en un túnel separado),
-    // intentamos detectar automáticamente la sesión activa de Cloudflare del backend WLab.
     async function detectarTunelDemoActivo() {
         if (queryDemoUrl || isHostedInWlab) return;
 
@@ -222,7 +383,6 @@
             // Sin archivo active_tunnel.json disponible
         }
 
-        // En pruebas locales en la misma PC (localhost:8080), usar http://localhost:3001/?demo=1 si el backend responde
         const host = window.location.hostname;
         if (host === "localhost" || host === "127.0.0.1") {
             try {
@@ -252,7 +412,7 @@
         });
     });
 
-    // Galería y Reproductor de Videos Promocionales
+    // Galería y Reproductor de Videos Promocionales con vista previa real del clip
     const videosGrid = document.getElementById("videos-grid");
     const modalVideoTitle = document.getElementById("modal-video-title");
     const modalVideoDesc = document.getElementById("modal-video-desc");
@@ -312,10 +472,17 @@
             card.tabIndex = 0;
             card.setAttribute("role", "button");
             card.setAttribute("aria-label", `Ver video: ${item.titulo}`);
+
+            const previewMarkup = item.src
+                ? `<video class="video-thumb-media" muted playsinline loop preload="metadata" src="${item.src}#t=2"></video>`
+                : "";
+
             card.innerHTML = `
                 <div class="video-thumb video-thumb--${accent}">
+                    ${previewMarkup}
+                    <div class="video-thumb-scrim" aria-hidden="true"></div>
                     <div class="video-thumb-top">
-                        <span>${item.badge || "Demostración"}</span>
+                        <span class="video-badge">${item.badge || "Demostración"}</span>
                         <span class="video-duration">${item.duracion || "0:45"}</span>
                     </div>
                     <div class="video-play-btn" aria-hidden="true">
@@ -330,6 +497,17 @@
                     <p>${item.descripcion}</p>
                 </div>
             `;
+
+            const previewVideo = card.querySelector(".video-thumb-media");
+            if (previewVideo) {
+                card.addEventListener("mouseenter", () => {
+                    previewVideo.play().catch(() => {});
+                });
+                card.addEventListener("mouseleave", () => {
+                    previewVideo.pause();
+                });
+            }
+
             card.addEventListener("click", () => abrirVideoModal(item));
             card.addEventListener("keydown", (e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -354,6 +532,7 @@
     document.querySelectorAll('[data-action="open-registro"]').forEach((btn) => {
         btn.addEventListener("click", (e) => {
             e.preventDefault();
+            closeMobileNav();
             const plan = btn.getAttribute("data-plan");
             if (selectPlan) {
                 if (plan === "mensual") {
@@ -420,7 +599,6 @@
                 submitBtn.textContent = "Registrando solicitud...";
             }
 
-            // Enviar solicitud al Panel de Gerencia SaaS (/api/saas/solicitudes) con timeout seguro
             const registroEndpoint = resolverRegistroEndpoint();
             let registradoEnCrm = false;
             if (registroEndpoint) {
@@ -471,6 +649,27 @@
             const asunto = `Solicitud WLab - ${datos.laboratorio}`;
             const cuerpo = armarMensajeSolicitud(datos);
             window.location.href = `mailto:${cfg.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+        });
+    }
+
+    // Revelado suave de secciones al desplazarse (respetando prefers-reduced-motion)
+    const revealEls = document.querySelectorAll("[data-reveal]");
+    const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (revealEls.length && "IntersectionObserver" in window && !prefersReduced) {
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        io.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
+        );
+        revealEls.forEach((el) => {
+            el.classList.add("reveal-ready");
+            io.observe(el);
         });
     }
 })();

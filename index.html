@@ -17,6 +17,7 @@
     <meta name="twitter:title" content="WLab | Software para Laboratorios Clínicos">
     <meta name="twitter:description" content="Nunca se detiene aunque se caiga el internet. Recepción, Resultados, Fórmulas automáticas, Facturación Bimonetaria, IA y Control de Calidad ISO 15189.">
     <meta name="twitter:image" content="https://jaroroja.github.io/wlabapp-landing/og-cover.png">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071417'/%3E%3Cpath d='M6 9.5L11 22.5L16 12.5L21 22.5L26 9.5' fill='none' stroke='%232dd4bf' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -24,7 +25,7 @@
 </head>
 <body>
 
-    <!-- Navegación integrada sobre y = 0 -->
+    <!-- Navegación fija con elevación progresiva (Apple HIG + Material 3) -->
     <header class="navbar" id="navbar">
         <div class="container nav-inner">
             <a href="#top" class="brand" aria-label="WLab Inicio">
@@ -42,12 +43,13 @@
                 <a href="#comparativa">Comparativa</a>
                 <a href="#precios">Precios</a>
                 <a href="#faq">Preguntas</a>
+                <a href="#precios" class="nav-mobile-cta" data-action="open-registro" data-plan="anual">Registrar laboratorio</a>
             </nav>
 
             <div class="nav-actions">
                 <a href="#precios" class="nav-link-action" data-action="open-registro" data-plan="anual">Registrar laboratorio</a>
                 <button type="button" class="btn btn-primary btn-sm" data-action="open-demo">Probar demo</button>
-                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
                     <span></span><span></span><span></span>
                 </button>
             </div>
@@ -55,7 +57,7 @@
     </header>
 
     <main id="top">
-        <!-- Hero de protagonismo completo + Escenario interactivo WLab -->
+        <!-- Hero principal + Escenario interactivo WLab -->
         <section class="hero">
             <div class="container hero-header">
                 <h1>Tu laboratorio clínico nunca se detiene, ni sin internet.</h1>
@@ -66,16 +68,23 @@
                     <button type="button" class="btn btn-primary btn-lg" data-action="open-demo">
                         Probar demo en vivo
                     </button>
-                    <a href="#" class="hero-secondary-link" id="hero-whatsapp-btn" target="_blank" rel="noopener">
-                        Conversar por WhatsApp
+                    <a href="#" class="btn btn-outline btn-lg" id="hero-whatsapp-btn" target="_blank" rel="noopener">
+                        <span>Conversar por WhatsApp</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                             <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
                 </div>
+
+                <ul class="hero-proof" aria-label="Ventajas principales de WLab">
+                    <li><strong>100% Local-First</strong><span>Opera en LAN sin internet</span></li>
+                    <li><strong>Estaciones ilimitadas</strong><span>Sin cobro por puesto extra</span></li>
+                    <li><strong>ISO 15189 + IA</strong><span>Westgard y diseñador Gemini</span></li>
+                    <li><strong>SENIAT + POS</strong><span>Forma Libre y caja bimonetaria</span></li>
+                </ul>
             </div>
 
-            <!-- Escenario interactivo ancho del producto real -->
+            <!-- Escenario interactivo del producto real -->
             <div class="container stage-wrap">
                 <div class="stage-shell">
                     <div class="stage-topbar">
@@ -96,12 +105,17 @@
                     <!-- Panel 1: Video real de WLab -->
                     <div class="stage-panel is-active" data-stage-panel="video" role="tabpanel">
                         <div class="stage-video-frame">
-                            <video id="hero-preview-video" autoplay muted loop playsinline preload="metadata" poster="og-cover.png">
-                                <source src="videos/video1_flujo_completo.mp4" type="video/mp4">
-                            </video>
+                            <div class="stage-video-viewport">
+                                <video id="hero-preview-video" autoplay muted loop playsinline preload="metadata" poster="og-cover.png">
+                                    <source src="videos/video1_flujo_completo.mp4" type="video/mp4">
+                                </video>
+                            </div>
                             <div class="stage-video-bar">
                                 <span>De recepción de paciente a reporte clínico con firma y sello en 60 segundos.</span>
-                                <button type="button" class="stage-inline-action" id="hero-open-full-video">Ver con sonido</button>
+                                <div class="stage-video-controls">
+                                    <button type="button" class="stage-chip-btn" id="hero-video-toggle" aria-pressed="false">Pausar vista</button>
+                                    <button type="button" class="stage-inline-action" id="hero-open-full-video">Ver con sonido</button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -131,28 +145,36 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr class="is-selected" data-vfp-row>
+                                        <tr class="is-selected" data-vfp-row
+                                            data-detail-title="Orden 0048 · PÉREZ, MARÍA"
+                                            data-detail-formula="Colesterol 195 · Triglicéridos 165 → VLDL 33,0 · LDL 112,0 mg/dL (recálculo automático)">
                                             <td class="num">0048</td>
                                             <td>PÉREZ, MARÍA</td>
                                             <td>Química + Hematología</td>
                                             <td>Fórmulas VLDL / LDL recalculadas</td>
                                             <td><span class="status-cell status-edit">En edición</span></td>
                                         </tr>
-                                        <tr data-vfp-row>
+                                        <tr data-vfp-row
+                                            data-detail-title="Orden 0047 · GÓMEZ, CARLOS"
+                                            data-detail-formula="Uroanálisis y Coprología validados por Lic. Bioanalista · Firma, sello digital y QR listos">
                                             <td class="num">0047</td>
                                             <td>GÓMEZ, CARLOS</td>
                                             <td>Uroanálisis y Coprología</td>
                                             <td>Firma y sello aplicados</td>
                                             <td><span class="status-cell status-ok">Validado</span></td>
                                         </tr>
-                                        <tr data-vfp-row>
+                                        <tr data-vfp-row
+                                            data-detail-title="Orden 0046 · RODRÍGUEZ, ANA"
+                                            data-detail-formula="Escherichia coli > 100.000 UFC/mL · Antibiograma CLSI validado · Reporte Media Carta emitido">
                                             <td class="num">0046</td>
                                             <td>RODRÍGUEZ, ANA</td>
                                             <td>Bacteriología (Antibiograma CLSI)</td>
                                             <td>Reporte Media Carta emitido</td>
                                             <td><span class="status-cell status-ok">Reportado</span></td>
                                         </tr>
-                                        <tr data-vfp-row>
+                                        <tr data-vfp-row
+                                            data-detail-title="Orden 0045 · LOTE EMPRESA (12 PACIENTES)"
+                                            data-detail-formula="Tarifa corporativa aplicada · 9 de 12 muestras completas · Impresión por lote habilitada">
                                             <td class="num">0045</td>
                                             <td>LOTE EMPRESA (12 PACIENTES)</td>
                                             <td>Perfil 20 ocupacional</td>
@@ -162,6 +184,10 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <div class="vfp-detail-bar" id="vfp-detail-bar" aria-live="polite">
+                                <strong id="vfp-detail-title">Orden 0048 · PÉREZ, MARÍA</strong>
+                                <span id="vfp-detail-formula">Colesterol 195 · Triglicéridos 165 → VLDL 33,0 · LDL 112,0 mg/dL (recálculo automático)</span>
+                            </div>
                         </div>
                     </div>
 
@@ -170,13 +196,19 @@
                         <div class="iqc-preview">
                             <div class="iqc-summary">
                                 <div>
-                                    <strong>Glucosa sérica (Control Nivel 1)</strong>
-                                    <span>Evaluación automática de reglas Westgard: 1 3s, 2 2s, R 4s, 4 1s, 10x.</span>
+                                    <strong id="iqc-analyte-title">Glucosa sérica (Control Nivel 1)</strong>
+                                    <span id="iqc-analyte-desc">Evaluación automática de reglas Westgard: 1-3s, 2-2s, R-4s, 4-1s y 10x.</span>
                                 </div>
-                                <div class="iqc-metrics">
-                                    <span>Media: <strong>98,4 mg/dL</strong></span>
-                                    <span>DE: <strong>2,1</strong></span>
-                                    <span>CV: <strong>2,13%</strong></span>
+                                <div class="iqc-controls">
+                                    <div class="iqc-switcher" role="group" aria-label="Seleccionar analito de control">
+                                        <button type="button" class="stage-chip-btn is-active" data-iqc-series="glucosa">Glucosa N1</button>
+                                        <button type="button" class="stage-chip-btn" data-iqc-series="creatinina">Creatinina N2</button>
+                                    </div>
+                                    <div class="iqc-metrics">
+                                        <span>Media: <strong id="iqc-mean">98,4 mg/dL</strong></span>
+                                        <span>DE: <strong id="iqc-sd">2,1</strong></span>
+                                        <span>CV: <strong id="iqc-cv">2,13%</strong></span>
+                                    </div>
                                 </div>
                             </div>
                             <svg class="lj-svg" viewBox="0 0 860 250" role="img" aria-label="Gráfica Levey-Jennings de control de calidad interno">
@@ -192,49 +224,62 @@
                                 <text x="12" y="129" fill="#5eead4" font-size="12">Media</text>
                                 <text x="12" y="186" fill="#fcd34d" font-size="12">-2s</text>
                                 <text x="12" y="224" fill="#fca5a5" font-size="12">-3s</text>
-                                <!-- Curva de corridas -->
-                                <polyline fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linejoin="round"
+                                <!-- Curva y puntos dinámicos -->
+                                <polyline id="lj-polyline" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linejoin="round"
                                     points="85,120 150,104 215,134 280,115 345,95 410,128 475,148 540,118 605,76 670,112 735,130 800,121"/>
-                                <!-- Puntos -->
-                                <g fill="#091518" stroke="#5eead4" stroke-width="2.5">
-                                    <circle cx="85" cy="120" r="5"/>
-                                    <circle cx="150" cy="104" r="5"/>
-                                    <circle cx="215" cy="134" r="5"/>
-                                    <circle cx="280" cy="115" r="5"/>
-                                    <circle cx="345" cy="95" r="5"/>
-                                    <circle cx="410" cy="128" r="5"/>
-                                    <circle cx="475" cy="148" r="5"/>
-                                    <circle cx="540" cy="118" r="5"/>
-                                    <circle cx="670" cy="112" r="5"/>
-                                    <circle cx="735" cy="130" r="5"/>
-                                    <circle cx="800" cy="121" r="5"/>
+                                <g id="lj-points" fill="#071417" stroke="#5eead4" stroke-width="2.5"></g>
+                                <g id="lj-alert">
+                                    <circle cx="605" cy="76" r="6" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+                                    <text x="576" y="58" fill="#fcd34d" font-size="12" font-weight="600">Aviso 1-2s</text>
                                 </g>
-                                <!-- Punto advertencia 1_2s -->
-                                <circle cx="605" cy="76" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
-                                <text x="580" y="58" fill="#fcd34d" font-size="12" font-weight="600">Aviso 1-2s</text>
                             </svg>
                         </div>
                     </div>
 
                     <!-- Panel 4: Facturación bimonetaria y pagos mixtos -->
                     <div class="stage-panel" data-stage-panel="caja" role="tabpanel" hidden>
+                        <div class="caja-toolbar">
+                            <span>Simulación en tiempo real a tasa BCV</span>
+                            <label class="caja-rate-control" for="caja-tasa-input">
+                                <span>Tasa BCV (Bs/USD):</span>
+                                <input type="number" id="caja-tasa-input" value="65.00" min="1" step="0.50" inputmode="decimal" aria-label="Tasa BCV en Bolívares por dólar">
+                            </label>
+                        </div>
                         <div class="caja-preview">
                             <div class="caja-col">
                                 <strong>Emisión fiscal y presupuestos</strong>
                                 <p>Precios base en divisas con conversión inmediata a Bolívares según la tasa del día. Imprime en Forma Libre Media Carta SENIAT, tiquera POS 80/58 mm o carta.</p>
                                 <div class="caja-rows">
-                                    <div><span>Perfil 20 + Hematología</span><strong class="num">$32,00</strong></div>
-                                    <div><span>Urocultivo con antibiograma</span><strong class="num">$18,00</strong></div>
-                                    <div class="caja-total"><span>Total orden (USD)</span><strong class="num">$50,00</strong></div>
+                                    <div>
+                                        <span>Perfil 20 + Hematología</span>
+                                        <span class="caja-vals"><strong class="num">$32,00</strong><small class="num" data-usd="32">Bs 2.080,00</small></span>
+                                    </div>
+                                    <div>
+                                        <span>Urocultivo con antibiograma</span>
+                                        <span class="caja-vals"><strong class="num">$18,00</strong><small class="num" data-usd="18">Bs 1.170,00</small></span>
+                                    </div>
+                                    <div class="caja-total">
+                                        <span>Total orden</span>
+                                        <span class="caja-vals"><strong class="num">$50,00</strong><small class="num" data-usd="50">Bs 3.250,00</small></span>
+                                    </div>
                                 </div>
                             </div>
                             <div class="caja-col">
                                 <strong>Cobro mixto conciliado en caja</strong>
                                 <p>Registra pagos combinados en una misma factura y cuadra el cierre diario por método de pago sin hojas de cálculo externas.</p>
                                 <div class="caja-rows">
-                                    <div><span>Pago Móvil (Bs)</span><strong class="num">$25,00 eq.</strong></div>
-                                    <div><span>Efectivo divisas</span><strong class="num">$20,00</strong></div>
-                                    <div><span>Punto de venta</span><strong class="num">$5,00 eq.</strong></div>
+                                    <div>
+                                        <span>Pago Móvil (Bs)</span>
+                                        <span class="caja-vals"><strong class="num">$25,00 eq.</strong><small class="num" data-usd="25">Bs 1.625,00</small></span>
+                                    </div>
+                                    <div>
+                                        <span>Efectivo divisas</span>
+                                        <span class="caja-vals"><strong class="num">$20,00</strong><small class="num">USD físico</small></span>
+                                    </div>
+                                    <div>
+                                        <span>Punto de venta (Bs)</span>
+                                        <span class="caja-vals"><strong class="num">$5,00 eq.</strong><small class="num" data-usd="5">Bs 325,00</small></span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -244,9 +289,10 @@
         </section>
 
         <!-- Arquitectura Local-First (bloque editorial asimétrico) -->
-        <section class="section" id="arquitectura">
+        <section class="section" id="arquitectura" data-reveal>
             <div class="container editorial-split">
                 <div class="editorial-lead">
+                    <span class="section-eyebrow">Arquitectura Local-First</span>
                     <h2>Velocidad de escritorio en tu red local, acceso moderno desde cualquier equipo.</h2>
                     <p>
                         WLab corre directamente en tu servidor Windows sobre Rust y MySQL con transacciones ACID. Si falla el servicio de internet, recepción, bioanálisis, facturación e impresión siguen operando sin interrupciones.
@@ -258,109 +304,141 @@
 
                 <dl class="spec-list">
                     <div class="spec-row">
-                        <dt>Respuesta inmediata en LAN</dt>
-                        <dd>Motor compilado en Rust y base de datos local para trabajar al ritmo del teclado sin pantallas congeladas.</dd>
+                        <span class="spec-num num" aria-hidden="true">01</span>
+                        <div>
+                            <dt>Respuesta inmediata en LAN</dt>
+                            <dd>Motor compilado en Rust y base de datos local para trabajar al ritmo del teclado sin pantallas congeladas ni bloqueos de tablas.</dd>
+                        </div>
                     </div>
                     <div class="spec-row">
-                        <dt>Impresión universal</dt>
-                        <dd>Compatible con Forma Libre Media Carta SENIAT, impresoras láser, inyección de tinta, POS 80/58 mm y matriciales.</dd>
+                        <span class="spec-num num" aria-hidden="true">02</span>
+                        <div>
+                            <dt>Impresión universal</dt>
+                            <dd>Compatible con Forma Libre Media Carta SENIAT, impresoras láser, inyección de tinta, POS 80/58 mm y matriciales de papel continuo.</dd>
+                        </div>
                     </div>
                     <div class="spec-row">
-                        <dt>Calidad ISO 15189 integrada</dt>
-                        <dd>Reglas de Westgard, gráficas Levey-Jennings, inventario de reactivos por lote FEFO y biblioteca técnica con IA.</dd>
+                        <span class="spec-num num" aria-hidden="true">03</span>
+                        <div>
+                            <dt>Calidad ISO 15189 integrada</dt>
+                            <dd>Reglas de Westgard, gráficas Levey-Jennings, inventario de reactivos por lote FEFO y biblioteca técnica con IA.</dd>
+                        </div>
                     </div>
                     <div class="spec-row">
-                        <dt>Respaldos automáticos a tu Drive</dt>
-                        <dd>Copias comprimidas programadas en formato <code>.sql.gz</code> hacia tu propia cuenta de Google Drive y descarga directa a pendrive.</dd>
+                        <span class="spec-num num" aria-hidden="true">04</span>
+                        <div>
+                            <dt>Respaldos automáticos a tu Drive</dt>
+                            <dd>Copias comprimidas programadas en formato <code>.sql.gz</code> hacia tu propia cuenta de Google Drive y descarga directa a pendrive.</dd>
+                        </div>
                     </div>
                 </dl>
             </div>
         </section>
 
         <!-- Videos cortos en escenario oscuro editorial -->
-        <section class="section section-dark" id="videos">
+        <section class="section section-dark" id="videos" data-reveal>
             <div class="container">
                 <div class="section-head">
+                    <span class="section-eyebrow section-eyebrow-dark">Demostraciones reales</span>
                     <h2>Mira WLab en acción en menos de un minuto</h2>
                     <p>Recorridos reales de la aplicación: recepción veloz por teclado, cálculo de fórmulas clínicas, caja bimonetaria y control de calidad.</p>
                 </div>
 
                 <div class="videos-grid" id="videos-grid">
-                    <!-- Renderizado dinámicamente desde landing/config.js -->
+                    <!-- Renderizado dinámicamente desde config.js con vista previa real -->
                 </div>
             </div>
         </section>
 
-        <!-- Capacidades del sistema (rejilla limpia con divisores e iconos SVG) -->
-        <section class="section" id="modulos">
+        <!-- Capacidades del sistema (cuadrícula editorial elevada M3) -->
+        <section class="section" id="modulos" data-reveal>
             <div class="container">
                 <div class="section-head">
+                    <span class="section-eyebrow">Capacidades integradas</span>
                     <h2>Todo el flujo clínico y administrativo en un solo sistema</h2>
                     <p>Diseñado junto a bioanalistas para resolver las tareas reales de cada área sin depender de módulos externos.</p>
                 </div>
 
                 <div class="capabilities-grid">
-                    <article class="capability-item">
-                        <div class="capability-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                                <path d="M7 9h10M7 13h6M7 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
+                    <article class="capability-card">
+                        <div class="capability-top">
+                            <div class="capability-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M7 9h10M7 13h6M7 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="capability-tag">Recepción</span>
                         </div>
                         <h3>Recepción, lotes, voz y veterinaria</h3>
                         <p>Ingreso rápido de pacientes particulares, empresas, lotes por tarifa de bioanalistas aliados y laboratorio veterinario multiespecie. Incluye dictado por voz desde celular y conversión de presupuestos a orden en un clic.</p>
                     </article>
 
-                    <article class="capability-item">
-                        <div class="capability-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <path d="M9 3h6M10 3v5.5L5.2 17a3 3 0 0 0 2.6 4.5h8.4a3 3 0 0 0 2.6-4.5L14 8.5V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M7.5 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
+                    <article class="capability-card">
+                        <div class="capability-top">
+                            <div class="capability-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <path d="M9 3h6M10 3v5.5L5.2 17a3 3 0 0 0 2.6 4.5h8.4a3 3 0 0 0 2.6-4.5L14 8.5V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7.5 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="capability-tag">Analítica</span>
                         </div>
                         <h3>Resultados y fórmulas reactivas</h3>
                         <p>Módulos dedicados para Química, Hematología completa (Schilling en porcentaje y absoluto), Uroanálisis, Coprología y Bacteriología con plantillas CLSI y fenotipos de resistencia por germen.</p>
                     </article>
 
-                    <article class="capability-item">
-                        <div class="capability-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                                <path d="M4 10h16M10 10v9" stroke="currentColor" stroke-width="1.8"/>
-                            </svg>
+                    <article class="capability-card">
+                        <div class="capability-top">
+                            <div class="capability-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                    <path d="M4 10h16M10 10v9" stroke="currentColor" stroke-width="1.8"/>
+                                </svg>
+                            </div>
+                            <span class="capability-tag">Reportes e IA</span>
                         </div>
                         <h3>Diseñador visual de reportes e IA</h3>
                         <p>Personaliza membretes, márgenes en milímetros, barras de rango de referencia, código QR, firma y sello digitalizado. También puedes escanear un PDF o foto de tu formato anterior para replicarlo con Gemini.</p>
                     </article>
 
-                    <article class="capability-item">
-                        <div class="capability-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
-                                <path d="M2.5 10h19M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
+                    <article class="capability-card">
+                        <div class="capability-top">
+                            <div class="capability-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M2.5 10h19M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="capability-tag">Facturación</span>
                         </div>
                         <h3>Facturación bimonetaria y cierre de caja</h3>
                         <p>Tarifas en divisas con conversión automática a Bolívares, pagos mixtos (Pago Móvil, Efectivo, Punto y Divisas), Forma Libre Media Carta SENIAT, gastos bimonetarios y conciliación diaria de caja.</p>
                     </article>
 
-                    <article class="capability-item">
-                        <div class="capability-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <path d="M4 19h16M6 15l4-5 4 3 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
+                    <article class="capability-card">
+                        <div class="capability-top">
+                            <div class="capability-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 19h16M6 15l4-5 4 3 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="capability-tag">Calidad ISO</span>
                         </div>
                         <h3>Calidad ISO 15189, inventario y vademécum IA</h3>
                         <p>Control de Calidad Interno con alertas Westgard y gráficas Levey-Jennings, inventario de reactivos y tubos por lote FEFO, más biblioteca técnica local para consultar manuales e insertos con IA.</p>
                     </article>
 
-                    <article class="capability-item">
-                        <div class="capability-icon" aria-hidden="true">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                                <path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                                <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.8"/>
-                                <path d="M21 20v-2a4 4 0 0 0-2.5-3.7M16.5 3.6a3.5 3.5 0 0 1 0 6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                            </svg>
+                    <article class="capability-card">
+                        <div class="capability-top">
+                            <div class="capability-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                    <path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                    <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                                    <path d="M21 20v-2a4 4 0 0 0-2.5-3.7M16.5 3.6a3.5 3.5 0 0 1 0 6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="capability-tag">Gestión</span>
                         </div>
                         <h3>Personal, permisos y respaldos</h3>
                         <p>Control granular de permisos por nivel y por usuario, nómina legal con comprobante de cestaticket separado, chat interno con notas de voz y copias automáticas hacia Google Drive.</p>
@@ -369,10 +447,11 @@
             </div>
         </section>
 
-        <!-- Comparativa -->
-        <section class="section section-surface" id="comparativa">
+        <!-- Comparativa (tabla limpia en escritorio + tarjetas apiladas legibles en móvil) -->
+        <section class="section section-surface" id="comparativa" data-reveal>
             <div class="container">
                 <div class="section-head">
+                    <span class="section-eyebrow">Comparativa directa</span>
                     <h2>Por qué los laboratorios eligen WLab</h2>
                     <p>La continuidad de un sistema local combinada con la tecnología moderna que requiere un laboratorio actual.</p>
                 </div>
@@ -389,46 +468,46 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Si se cae el internet</strong></td>
-                                <td>Sigue funcionando</td>
-                                <td class="c-muted-warn">Se detiene el laboratorio</td>
-                                <td class="col-wlab"><strong>100% operativo en tu red LAN</strong></td>
+                                <td class="compare-feature"><strong>Si se cae el internet</strong></td>
+                                <td data-label="Escritorio tradicional">Sigue funcionando</td>
+                                <td data-label="100% en la nube" class="c-muted-warn">Se detiene el laboratorio</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>100% operativo en tu red LAN</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Velocidad de respuesta</strong></td>
-                                <td>Rápido, pero bloquea tablas</td>
-                                <td>Depende de la conexión</td>
-                                <td class="col-wlab"><strong>Instantáneo (Rust + MySQL ACID)</strong></td>
+                                <td class="compare-feature"><strong>Velocidad de respuesta</strong></td>
+                                <td data-label="Escritorio tradicional">Rápido, pero bloquea tablas</td>
+                                <td data-label="100% en la nube">Depende de la conexión</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>Instantáneo (Rust + MySQL ACID)</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Acceso desde celular o tablet</strong></td>
-                                <td class="c-muted-warn">No disponible</td>
-                                <td>Disponible</td>
-                                <td class="col-wlab"><strong>PWA móvil y túnel seguro</strong></td>
+                                <td class="compare-feature"><strong>Acceso desde celular o tablet</strong></td>
+                                <td data-label="Escritorio tradicional" class="c-muted-warn">No disponible</td>
+                                <td data-label="100% en la nube">Disponible</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>PWA móvil y túnel seguro</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Operación rápida por teclado</strong></td>
-                                <td>Sí</td>
-                                <td class="c-muted-warn">Depende del ratón</td>
-                                <td class="col-wlab"><strong>Grilla estilo VFP con atajos completos</strong></td>
+                                <td class="compare-feature"><strong>Operación rápida por teclado</strong></td>
+                                <td data-label="Escritorio tradicional">Sí</td>
+                                <td data-label="100% en la nube" class="c-muted-warn">Depende del ratón</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>Grilla estilo VFP con atajos completos</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Calidad ISO 15189 e IA</strong></td>
-                                <td class="c-muted-warn">No incluido</td>
-                                <td>Módulo adicional costoso</td>
-                                <td class="col-wlab"><strong>Westgard, Levey-Jennings e IA integrados</strong></td>
+                                <td class="compare-feature"><strong>Calidad ISO 15189 e IA</strong></td>
+                                <td data-label="Escritorio tradicional" class="c-muted-warn">No incluido</td>
+                                <td data-label="100% en la nube">Módulo adicional costoso</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>Westgard, Levey-Jennings e IA integrados</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Respaldo automático en la nube</strong></td>
-                                <td class="c-muted-warn">Manual en pendrive</td>
-                                <td>En servidor de terceros</td>
-                                <td class="col-wlab"><strong>Automático en tu Google Drive</strong></td>
+                                <td class="compare-feature"><strong>Respaldo automático en la nube</strong></td>
+                                <td data-label="Escritorio tradicional" class="c-muted-warn">Manual en pendrive</td>
+                                <td data-label="100% en la nube">En servidor de terceros</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>Automático en tu Google Drive</strong></td>
                             </tr>
                             <tr>
-                                <td><strong>Propiedad de los datos</strong></td>
-                                <td>Local</td>
-                                <td>Servidores externos</td>
-                                <td class="col-wlab"><strong>100% en tu propio servidor</strong></td>
+                                <td class="compare-feature"><strong>Propiedad de los datos</strong></td>
+                                <td data-label="Escritorio tradicional">Local</td>
+                                <td data-label="100% en la nube">Servidores externos</td>
+                                <td data-label="WLab Local-First" class="col-wlab"><strong>100% en tu propio servidor</strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -436,24 +515,28 @@
             </div>
         </section>
 
-        <!-- Puesta en marcha (secuencia real limpia) -->
-        <section class="section" id="como-funciona">
+        <!-- Puesta en marcha (progresión clara en 3 pasos) -->
+        <section class="section" id="como-funciona" data-reveal>
             <div class="container">
                 <div class="section-head">
+                    <span class="section-eyebrow">Puesta en marcha</span>
                     <h2>Empieza a operar tu laboratorio en tres pasos</h2>
                     <p>Sin contratos complejos ni semanas de migración. Te acompañamos desde la prueba hasta tu primer paciente facturado.</p>
                 </div>
 
                 <ol class="steps-row">
-                    <li>
+                    <li class="step-card">
+                        <span class="step-badge num" aria-hidden="true">01</span>
                         <h3>Prueba el demo en vivo</h3>
                         <p>Recorre la recepción, la carga de resultados, las fórmulas automáticas y la impresión de reportes desde tu navegador sin instalar nada.</p>
                     </li>
-                    <li>
+                    <li class="step-card">
+                        <span class="step-badge num" aria-hidden="true">02</span>
                         <h3>Registra tu laboratorio</h3>
                         <p>Elige el plan mensual o anual y reporta tu Pago Móvil o transferencia bancaria. Activamos tu licencia personalizada para tu sede.</p>
                     </li>
-                    <li>
+                    <li class="step-card">
+                        <span class="step-badge num" aria-hidden="true">03</span>
                         <h3>Instala y opera el mismo día</h3>
                         <p>Configuramos el servidor en tu PC Windows, conectamos tus estaciones LAN y teléfonos, y dejamos listos tus membretes e impresoras.</p>
                     </li>
@@ -462,9 +545,10 @@
         </section>
 
         <!-- Precios -->
-        <section class="section section-surface" id="precios">
+        <section class="section section-surface" id="precios" data-reveal>
             <div class="container">
                 <div class="section-head">
+                    <span class="section-eyebrow">Planes transparentes</span>
                     <h2>Planes claros sin cobros por estación adicional</h2>
                     <p>Aceptamos Pago Móvil y Transferencia Bancaria a tasa BCV. Incluye estaciones ilimitadas dentro de tu red local.</p>
                 </div>
@@ -472,7 +556,10 @@
                 <div class="pricing-grid">
                     <article class="price-card">
                         <div class="price-head">
-                            <h3>Plan Mensual</h3>
+                            <div class="price-title-row">
+                                <h3>Plan Mensual</h3>
+                                <span class="price-tag">Flexible</span>
+                            </div>
                             <p>Ideal para comenzar sin compromiso a largo plazo.</p>
                         </div>
                         <div class="price-amount">
@@ -495,13 +582,16 @@
 
                     <article class="price-card price-featured">
                         <div class="price-head">
-                            <h3>Plan Anual</h3>
-                            <p>Doce meses completos al precio de diez. Ahorras $40.</p>
+                            <div class="price-title-row">
+                                <h3>Plan Anual</h3>
+                                <span class="price-tag price-tag-accent">Recomendado · Ahorras $40</span>
+                            </div>
+                            <p>Doce meses completos al precio de diez, con puesta en marcha asistida.</p>
                         </div>
                         <div class="price-amount">
                             <span class="currency">$</span>200<small>/ año</small>
                         </div>
-                        <p class="price-sub">Equivale a $16,66/mes. Pago Móvil o Transferencia</p>
+                        <p class="price-sub">Equivale a $16,66/mes · Pago Móvil o Transferencia</p>
                         <ul class="price-list">
                             <li>Todo lo incluido en el Plan Mensual</li>
                             <li>Dos meses gratis incluidos en tu suscripción</li>
@@ -517,17 +607,27 @@
                     </article>
                 </div>
 
-                <p class="payment-note">
-                    Métodos habilitados: Pago Móvil y Transferencia Bancaria Nacional. Si operas varias sedes, consúltanos por tarifas multi-sede.
-                </p>
+                <div class="payment-reassurance">
+                    <span>Pago Móvil y Transferencia Bancaria Nacional (tasa BCV)</span>
+                    <span>Sin límites de PCs ni usuarios en tu LAN</span>
+                    <span>Tarifas especiales disponibles para múltiples sedes</span>
+                </div>
             </div>
         </section>
 
-        <!-- Preguntas frecuentes -->
-        <section class="section" id="faq">
-            <div class="container container-narrow">
-                <div class="section-head">
+        <!-- Preguntas frecuentes (split equilibrado de 2 columnas en escritorio) -->
+        <section class="section" id="faq" data-reveal>
+            <div class="container faq-layout">
+                <div class="faq-aside">
+                    <span class="section-eyebrow">Soporte y dudas</span>
                     <h2>Preguntas frecuentes</h2>
+                    <p>Respuestas directas sobre instalación en red local, compatibilidad con impresoras, respaldos y formas de pago.</p>
+                    <a href="#" class="faq-contact-link" id="faq-whatsapp-link" target="_blank" rel="noopener">
+                        <span>¿Tienes otra consulta? Escríbenos por WhatsApp</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
                 </div>
 
                 <div class="faq-list">
@@ -556,9 +656,10 @@
         </section>
 
         <!-- Cierre comercial -->
-        <section class="section section-dark closing-cta" id="demo">
+        <section class="section section-dark closing-cta" id="demo" data-reveal>
             <div class="container closing-inner">
                 <div class="closing-copy">
+                    <span class="section-eyebrow section-eyebrow-dark">Prueba sin compromiso</span>
                     <h2>Compruébalo tú mismo antes de decidir</h2>
                     <p>Explora el entorno demo con pacientes ficticios, fórmulas automáticas y reportes listos para previsualizar, o solicita un recorrido guiado de 15 minutos por WhatsApp.</p>
                 </div>
@@ -570,7 +671,7 @@
         </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Footer con margen inferior seguro para evitar solapamiento con el botón flotante -->
     <footer class="footer">
         <div class="container footer-grid">
             <div>
