@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WLab | Software para Laboratorios Clínicos Local-First con IA</title>
+    <meta name="description" content="Sistema integral para laboratorios clínicos en Windows y móvil (PWA). Funciona sin internet, imprime Forma Libre SENIAT, calcula fórmulas clínicas al instante e incluye IA y Control de Calidad ISO 15189.">
+    <meta property="og:title" content="WLab | Software para Laboratorios Clínicos">
+    <meta property="og:description" content="Nunca se detiene aunque se caiga el internet. Recepción, Resultados, Fórmulas automáticas, Facturación Bimonetaria, Diseñador con IA y Control de Calidad ISO 15189.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wlabapp.run">
+    <meta property="og:image" content="https://wlabapp.run/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="WLab, software para laboratorios clínicos 100% local y con IA">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="WLab | Software para Laboratorios Clínicos">
+    <meta name="twitter:description" content="Nunca se detiene aunque se caiga el internet. Recepción, Resultados, Fórmulas automáticas, Facturación Bimonetaria, IA y Control de Calidad ISO 15189.">
+    <meta name="twitter:image" content="https://wlabapp.run/og-cover.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Navegación integrada sobre y = 0 -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand" aria-label="WLab Inicio">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M3.5 6.5L7.5 18L12 9L16.5 18L20.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">WLab</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Secciones principales">
+                <a href="#videos">Demos</a>
+                <a href="#modulos">Capacidades</a>
+                <a href="#comparativa">Comparativa</a>
+                <a href="#precios">Precios</a>
+                <a href="#faq">Preguntas</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="#precios" class="nav-link-action" data-action="open-registro" data-plan="anual">Registrar laboratorio</a>
+                <button type="button" class="btn btn-primary btn-sm" data-action="open-demo">Probar demo</button>
+                <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero de protagonismo completo + Escenario interactivo WLab -->
+        <section class="hero">
+            <div class="container hero-header">
+                <h1>Tu laboratorio clínico nunca se detiene, ni sin internet.</h1>
+                <p class="hero-sub">
+                    Velocidad nativa en red local con acceso móvil, fórmulas reactivas, facturación bimonetaria SENIAT, control ISO 15189 e inteligencia artificial integrada.
+                </p>
+                <div class="hero-cta">
+                    <button type="button" class="btn btn-primary btn-lg" data-action="open-demo">
+                        Probar demo en vivo
+                    </button>
+                    <a href="#" class="hero-secondary-link" id="hero-whatsapp-btn" target="_blank" rel="noopener">
+                        Conversar por WhatsApp
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Escenario interactivo ancho del producto real -->
+            <div class="container stage-wrap">
+                <div class="stage-shell">
+                    <div class="stage-topbar">
+                        <div class="stage-window-dots" aria-hidden="true">
+                            <span></span><span></span><span></span>
+                        </div>
+
+                        <div class="stage-tabs" role="tablist" aria-label="Vistas del sistema WLab">
+                            <button type="button" class="stage-tab is-active" role="tab" aria-selected="true" data-stage-tab="video">Recorrido real</button>
+                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="grid">Grilla VFP</button>
+                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="iqc">Calidad ISO 15189</button>
+                            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage-tab="caja">Caja bimonetaria</button>
+                        </div>
+
+                        <div class="stage-meta">Windows LAN + Móvil PWA</div>
+                    </div>
+
+                    <!-- Panel 1: Video real de WLab -->
+                    <div class="stage-panel is-active" data-stage-panel="video" role="tabpanel">
+                        <div class="stage-video-frame">
+                            <video id="hero-preview-video" autoplay muted loop playsinline preload="metadata" poster="og-cover.png">
+                                <source src="videos/video1_flujo_completo.mp4" type="video/mp4">
+                            </video>
+                            <div class="stage-video-bar">
+                                <span>De recepción de paciente a reporte clínico con firma y sello en 60 segundos.</span>
+                                <button type="button" class="stage-inline-action" id="hero-open-full-video">Ver con sonido</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Grilla interactiva estilo VFP -->
+                    <div class="stage-panel" data-stage-panel="grid" role="tabpanel" hidden>
+                        <div class="vfp-preview">
+                            <div class="vfp-preview-head">
+                                <div>
+                                    <strong>Ingreso y validación de resultados</strong>
+                                    <span>Haz clic o usa las teclas de flecha arriba y abajo para recorrer las órdenes.</span>
+                                </div>
+                                <div class="vfp-kpis">
+                                    <span>Órdenes hoy: <strong>48</strong></span>
+                                    <span>Validados: <strong>39</strong></span>
+                                </div>
+                            </div>
+                            <div class="vfp-table-scroll">
+                                <table class="vfp-table" id="vfp-demo-table" tabindex="0" aria-label="Ejemplo interactivo de grilla de resultados">
+                                    <thead>
+                                        <tr>
+                                            <th>Orden</th>
+                                            <th>Paciente</th>
+                                            <th>Área analítica</th>
+                                            <th>Validación</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="is-selected" data-vfp-row>
+                                            <td class="num">0048</td>
+                                            <td>PÉREZ, MARÍA</td>
+                                            <td>Química + Hematología</td>
+                                            <td>Fórmulas VLDL / LDL recalculadas</td>
+                                            <td><span class="status-cell status-edit">En edición</span></td>
+                                        </tr>
+                                        <tr data-vfp-row>
+                                            <td class="num">0047</td>
+                                            <td>GÓMEZ, CARLOS</td>
+                                            <td>Uroanálisis y Coprología</td>
+                                            <td>Firma y sello aplicados</td>
+                                            <td><span class="status-cell status-ok">Validado</span></td>
+                                        </tr>
+                                        <tr data-vfp-row>
+                                            <td class="num">0046</td>
+                                            <td>RODRÍGUEZ, ANA</td>
+                                            <td>Bacteriología (Antibiograma CLSI)</td>
+                                            <td>Reporte Media Carta emitido</td>
+                                            <td><span class="status-cell status-ok">Reportado</span></td>
+                                        </tr>
+                                        <tr data-vfp-row>
+                                            <td class="num">0045</td>
+                                            <td>LOTE EMPRESA (12 PACIENTES)</td>
+                                            <td>Perfil 20 ocupacional</td>
+                                            <td>9 de 12 muestras completas</td>
+                                            <td><span class="status-cell status-partial">Parcial</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Control de Calidad ISO 15189 Levey-Jennings -->
+                    <div class="stage-panel" data-stage-panel="iqc" role="tabpanel" hidden>
+                        <div class="iqc-preview">
+                            <div class="iqc-summary">
+                                <div>
+                                    <strong>Glucosa sérica (Control Nivel 1)</strong>
+                                    <span>Evaluación automática de reglas Westgard: 1 3s, 2 2s, R 4s, 4 1s, 10x.</span>
+                                </div>
+                                <div class="iqc-metrics">
+                                    <span>Media: <strong>98,4 mg/dL</strong></span>
+                                    <span>DE: <strong>2,1</strong></span>
+                                    <span>CV: <strong>2,13%</strong></span>
+                                </div>
+                            </div>
+                            <svg class="lj-svg" viewBox="0 0 860 250" role="img" aria-label="Gráfica Levey-Jennings de control de calidad interno">
+                                <!-- Líneas de referencia -->
+                                <line x1="56" y1="30" x2="830" y2="30" stroke="#ef4444" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+                                <line x1="56" y1="68" x2="830" y2="68" stroke="#f59e0b" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+                                <line x1="56" y1="125" x2="830" y2="125" stroke="#14b8a6" stroke-width="1.5"/>
+                                <line x1="56" y1="182" x2="830" y2="182" stroke="#f59e0b" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+                                <line x1="56" y1="220" x2="830" y2="220" stroke="#ef4444" stroke-opacity="0.55" stroke-dasharray="5 5"/>
+                                <!-- Etiquetas Y -->
+                                <text x="12" y="34" fill="#fca5a5" font-size="12">+3s</text>
+                                <text x="12" y="72" fill="#fcd34d" font-size="12">+2s</text>
+                                <text x="12" y="129" fill="#5eead4" font-size="12">Media</text>
+                                <text x="12" y="186" fill="#fcd34d" font-size="12">-2s</text>
+                                <text x="12" y="224" fill="#fca5a5" font-size="12">-3s</text>
+                                <!-- Curva de corridas -->
+                                <polyline fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linejoin="round"
+                                    points="85,120 150,104 215,134 280,115 345,95 410,128 475,148 540,118 605,76 670,112 735,130 800,121"/>
+                                <!-- Puntos -->
+                                <g fill="#091518" stroke="#5eead4" stroke-width="2.5">
+                                    <circle cx="85" cy="120" r="5"/>
+                                    <circle cx="150" cy="104" r="5"/>
+                                    <circle cx="215" cy="134" r="5"/>
+                                    <circle cx="280" cy="115" r="5"/>
+                                    <circle cx="345" cy="95" r="5"/>
+                                    <circle cx="410" cy="128" r="5"/>
+                                    <circle cx="475" cy="148" r="5"/>
+                                    <circle cx="540" cy="118" r="5"/>
+                                    <circle cx="670" cy="112" r="5"/>
+                                    <circle cx="735" cy="130" r="5"/>
+                                    <circle cx="800" cy="121" r="5"/>
+                                </g>
+                                <!-- Punto advertencia 1_2s -->
+                                <circle cx="605" cy="76" r="6" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+                                <text x="580" y="58" fill="#fcd34d" font-size="12" font-weight="600">Aviso 1-2s</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Facturación bimonetaria y pagos mixtos -->
+                    <div class="stage-panel" data-stage-panel="caja" role="tabpanel" hidden>
+                        <div class="caja-preview">
+                            <div class="caja-col">
+                                <strong>Emisión fiscal y presupuestos</strong>
+                                <p>Precios base en divisas con conversión inmediata a Bolívares según la tasa del día. Imprime en Forma Libre Media Carta SENIAT, tiquera POS 80/58 mm o carta.</p>
+                                <div class="caja-rows">
+                                    <div><span>Perfil 20 + Hematología</span><strong class="num">$32,00</strong></div>
+                                    <div><span>Urocultivo con antibiograma</span><strong class="num">$18,00</strong></div>
+                                    <div class="caja-total"><span>Total orden (USD)</span><strong class="num">$50,00</strong></div>
+                                </div>
+                            </div>
+                            <div class="caja-col">
+                                <strong>Cobro mixto conciliado en caja</strong>
+                                <p>Registra pagos combinados en una misma factura y cuadra el cierre diario por método de pago sin hojas de cálculo externas.</p>
+                                <div class="caja-rows">
+                                    <div><span>Pago Móvil (Bs)</span><strong class="num">$25,00 eq.</strong></div>
+                                    <div><span>Efectivo divisas</span><strong class="num">$20,00</strong></div>
+                                    <div><span>Punto de venta</span><strong class="num">$5,00 eq.</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arquitectura Local-First (bloque editorial asimétrico) -->
+        <section class="section" id="arquitectura">
+            <div class="container editorial-split">
+                <div class="editorial-lead">
+                    <h2>Velocidad de escritorio en tu red local, acceso moderno desde cualquier equipo.</h2>
+                    <p>
+                        WLab corre directamente en tu servidor Windows sobre Rust y MySQL con transacciones ACID. Si falla el servicio de internet, recepción, bioanálisis, facturación e impresión siguen operando sin interrupciones.
+                    </p>
+                    <p>
+                        Las demás estaciones de tu laboratorio, tablets y celulares se conectan por red local o Wi-Fi sin pagar licencias por puesto adicional.
+                    </p>
+                </div>
+
+                <dl class="spec-list">
+                    <div class="spec-row">
+                        <dt>Respuesta inmediata en LAN</dt>
+                        <dd>Motor compilado en Rust y base de datos local para trabajar al ritmo del teclado sin pantallas congeladas.</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Impresión universal</dt>
+                        <dd>Compatible con Forma Libre Media Carta SENIAT, impresoras láser, inyección de tinta, POS 80/58 mm y matriciales.</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Calidad ISO 15189 integrada</dt>
+                        <dd>Reglas de Westgard, gráficas Levey-Jennings, inventario de reactivos por lote FEFO y biblioteca técnica con IA.</dd>
+                    </div>
+                    <div class="spec-row">
+                        <dt>Respaldos automáticos a tu Drive</dt>
+                        <dd>Copias comprimidas programadas en formato <code>.sql.gz</code> hacia tu propia cuenta de Google Drive y descarga directa a pendrive.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Videos cortos en escenario oscuro editorial -->
+        <section class="section section-dark" id="videos">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Mira WLab en acción en menos de un minuto</h2>
+                    <p>Recorridos reales de la aplicación: recepción veloz por teclado, cálculo de fórmulas clínicas, caja bimonetaria y control de calidad.</p>
+                </div>
+
+                <div class="videos-grid" id="videos-grid">
+                    <!-- Renderizado dinámicamente desde landing/config.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Capacidades del sistema (rejilla limpia con divisores e iconos SVG) -->
+        <section class="section" id="modulos">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Todo el flujo clínico y administrativo en un solo sistema</h2>
+                    <p>Diseñado junto a bioanalistas para resolver las tareas reales de cada área sin depender de módulos externos.</p>
+                </div>
+
+                <div class="capabilities-grid">
+                    <article class="capability-item">
+                        <div class="capability-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M7 9h10M7 13h6M7 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Recepción, lotes, voz y veterinaria</h3>
+                        <p>Ingreso rápido de pacientes particulares, empresas, lotes por tarifa de bioanalistas aliados y laboratorio veterinario multiespecie. Incluye dictado por voz desde celular y conversión de presupuestos a orden en un clic.</p>
+                    </article>
+
+                    <article class="capability-item">
+                        <div class="capability-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M9 3h6M10 3v5.5L5.2 17a3 3 0 0 0 2.6 4.5h8.4a3 3 0 0 0 2.6-4.5L14 8.5V3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.5 14.5h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Resultados y fórmulas reactivas</h3>
+                        <p>Módulos dedicados para Química, Hematología completa (Schilling en porcentaje y absoluto), Uroanálisis, Coprología y Bacteriología con plantillas CLSI y fenotipos de resistencia por germen.</p>
+                    </article>
+
+                    <article class="capability-item">
+                        <div class="capability-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M4 10h16M10 10v9" stroke="currentColor" stroke-width="1.8"/>
+                            </svg>
+                        </div>
+                        <h3>Diseñador visual de reportes e IA</h3>
+                        <p>Personaliza membretes, márgenes en milímetros, barras de rango de referencia, código QR, firma y sello digitalizado. También puedes escanear un PDF o foto de tu formato anterior para replicarlo con Gemini.</p>
+                    </article>
+
+                    <article class="capability-item">
+                        <div class="capability-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <rect x="2.5" y="5" width="19" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M2.5 10h19M7 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Facturación bimonetaria y cierre de caja</h3>
+                        <p>Tarifas en divisas con conversión automática a Bolívares, pagos mixtos (Pago Móvil, Efectivo, Punto y Divisas), Forma Libre Media Carta SENIAT, gastos bimonetarios y conciliación diaria de caja.</p>
+                    </article>
+
+                    <article class="capability-item">
+                        <div class="capability-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 19h16M6 15l4-5 4 3 4-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3>Calidad ISO 15189, inventario y vademécum IA</h3>
+                        <p>Control de Calidad Interno con alertas Westgard y gráficas Levey-Jennings, inventario de reactivos y tubos por lote FEFO, más biblioteca técnica local para consultar manuales e insertos con IA.</p>
+                    </article>
+
+                    <article class="capability-item">
+                        <div class="capability-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                                <circle cx="10" cy="7" r="3.5" stroke="currentColor" stroke-width="1.8"/>
+                                <path d="M21 20v-2a4 4 0 0 0-2.5-3.7M16.5 3.6a3.5 3.5 0 0 1 0 6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>Personal, permisos y respaldos</h3>
+                        <p>Control granular de permisos por nivel y por usuario, nómina legal con comprobante de cestaticket separado, chat interno con notas de voz y copias automáticas hacia Google Drive.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparativa -->
+        <section class="section section-surface" id="comparativa">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Por qué los laboratorios eligen WLab</h2>
+                    <p>La continuidad de un sistema local combinada con la tecnología moderna que requiere un laboratorio actual.</p>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="compare-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Escritorio tradicional</th>
+                                <th>100% en la nube</th>
+                                <th class="col-wlab">WLab Local-First</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Si se cae el internet</strong></td>
+                                <td>Sigue funcionando</td>
+                                <td class="c-muted-warn">Se detiene el laboratorio</td>
+                                <td class="col-wlab"><strong>100% operativo en tu red LAN</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Velocidad de respuesta</strong></td>
+                                <td>Rápido, pero bloquea tablas</td>
+                                <td>Depende de la conexión</td>
+                                <td class="col-wlab"><strong>Instantáneo (Rust + MySQL ACID)</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acceso desde celular o tablet</strong></td>
+                                <td class="c-muted-warn">No disponible</td>
+                                <td>Disponible</td>
+                                <td class="col-wlab"><strong>PWA móvil y túnel seguro</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operación rápida por teclado</strong></td>
+                                <td>Sí</td>
+                                <td class="c-muted-warn">Depende del ratón</td>
+                                <td class="col-wlab"><strong>Grilla estilo VFP con atajos completos</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Calidad ISO 15189 e IA</strong></td>
+                                <td class="c-muted-warn">No incluido</td>
+                                <td>Módulo adicional costoso</td>
+                                <td class="col-wlab"><strong>Westgard, Levey-Jennings e IA integrados</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Respaldo automático en la nube</strong></td>
+                                <td class="c-muted-warn">Manual en pendrive</td>
+                                <td>En servidor de terceros</td>
+                                <td class="col-wlab"><strong>Automático en tu Google Drive</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Propiedad de los datos</strong></td>
+                                <td>Local</td>
+                                <td>Servidores externos</td>
+                                <td class="col-wlab"><strong>100% en tu propio servidor</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Puesta en marcha (secuencia real limpia) -->
+        <section class="section" id="como-funciona">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Empieza a operar tu laboratorio en tres pasos</h2>
+                    <p>Sin contratos complejos ni semanas de migración. Te acompañamos desde la prueba hasta tu primer paciente facturado.</p>
+                </div>
+
+                <ol class="steps-row">
+                    <li>
+                        <h3>Prueba el demo en vivo</h3>
+                        <p>Recorre la recepción, la carga de resultados, las fórmulas automáticas y la impresión de reportes desde tu navegador sin instalar nada.</p>
+                    </li>
+                    <li>
+                        <h3>Registra tu laboratorio</h3>
+                        <p>Elige el plan mensual o anual y reporta tu Pago Móvil o transferencia bancaria. Activamos tu licencia personalizada para tu sede.</p>
+                    </li>
+                    <li>
+                        <h3>Instala y opera el mismo día</h3>
+                        <p>Configuramos el servidor en tu PC Windows, conectamos tus estaciones LAN y teléfonos, y dejamos listos tus membretes e impresoras.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Precios -->
+        <section class="section section-surface" id="precios">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Planes claros sin cobros por estación adicional</h2>
+                    <p>Aceptamos Pago Móvil y Transferencia Bancaria a tasa BCV. Incluye estaciones ilimitadas dentro de tu red local.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <article class="price-card">
+                        <div class="price-head">
+                            <h3>Plan Mensual</h3>
+                            <p>Ideal para comenzar sin compromiso a largo plazo.</p>
+                        </div>
+                        <div class="price-amount">
+                            <span class="currency">$</span>20<small>/ mes</small>
+                        </div>
+                        <p class="price-sub">Pago Móvil o Transferencia (Tasa BCV)</p>
+                        <ul class="price-list">
+                            <li>Todos los módulos clínicos y administrativos</li>
+                            <li>Estaciones de trabajo ilimitadas en tu red LAN</li>
+                            <li>Acceso desde teléfonos y tablets (PWA)</li>
+                            <li>Facturación bimonetaria, Forma Libre SENIAT y POS</li>
+                            <li>Control de Calidad ISO 15189 e inventario FEFO</li>
+                            <li>Respaldos automáticos comprimidos a Google Drive</li>
+                            <li>Actualizaciones y soporte técnico directo</li>
+                        </ul>
+                        <button type="button" class="btn btn-outline btn-block" data-action="open-registro" data-plan="mensual">
+                            Elegir Plan Mensual
+                        </button>
+                    </article>
+
+                    <article class="price-card price-featured">
+                        <div class="price-head">
+                            <h3>Plan Anual</h3>
+                            <p>Doce meses completos al precio de diez. Ahorras $40.</p>
+                        </div>
+                        <div class="price-amount">
+                            <span class="currency">$</span>200<small>/ año</small>
+                        </div>
+                        <p class="price-sub">Equivale a $16,66/mes. Pago Móvil o Transferencia</p>
+                        <ul class="price-list">
+                            <li>Todo lo incluido en el Plan Mensual</li>
+                            <li>Dos meses gratis incluidos en tu suscripción</li>
+                            <li>Instalación asistida remota en tu servidor Windows</li>
+                            <li>Acompañamiento personalizado de puesta en marcha</li>
+                            <li>Configuración inicial de tu membrete y reportes</li>
+                            <li>Acceso prioritario a nuevas funciones (Portal QR)</li>
+                            <li>Soporte preferencial directo por WhatsApp</li>
+                        </ul>
+                        <button type="button" class="btn btn-accent btn-block" data-action="open-registro" data-plan="anual">
+                            Elegir Plan Anual
+                        </button>
+                    </article>
+                </div>
+
+                <p class="payment-note">
+                    Métodos habilitados: Pago Móvil y Transferencia Bancaria Nacional. Si operas varias sedes, consúltanos por tarifas multi-sede.
+                </p>
+            </div>
+        </section>
+
+        <!-- Preguntas frecuentes -->
+        <section class="section" id="faq">
+            <div class="container container-narrow">
+                <div class="section-head">
+                    <h2>Preguntas frecuentes</h2>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary>¿Qué pasa si se cae el internet en mi laboratorio?</summary>
+                        <p>Tu operación diaria continúa normalmente. WLab corre en tu propio computador servidor en red local (LAN), por lo que sigues ingresando pacientes, cobrando, cargando resultados e imprimiendo sin interrupciones.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Qué pasa con mis datos si se daña la computadora del laboratorio?</summary>
+                        <p>Tu información queda respaldada automáticamente. WLab comprime tu base de datos en <code>.sql.gz</code> y la sube de forma programada a tu propia cuenta de Google Drive, además de permitir descargas directas a pendrive o disco externo.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Sirve con las impresoras que ya tengo?</summary>
+                        <p>Sí. Soporta impresoras láser o inyección de tinta (Carta, Media Carta y Oficio), formatos preimpresos Forma Libre SENIAT, tiqueras térmicas POS de 80 mm y 58 mm, e impresoras matriciales de papel continuo.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Necesito un servidor costoso para instalarlo?</summary>
+                        <p>No. Al estar desarrollado en Rust, WLab consume muy poca memoria y CPU. Funciona con fluidez en cualquier equipo con Windows 10 u 11 (8 GB de RAM recomendados), y las demás PCs o teléfonos se conectan por red local o Wi-Fi.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Cómo puedo pagar y cuánto tarda la instalación?</summary>
+                        <p>Puedes pagar por Pago Móvil o Transferencia Bancaria. Una vez confirmado, coordinamos la instalación asistida en menos de 30 minutos y dejamos el sistema operativo el mismo día.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cierre comercial -->
+        <section class="section section-dark closing-cta" id="demo">
+            <div class="container closing-inner">
+                <div class="closing-copy">
+                    <h2>Compruébalo tú mismo antes de decidir</h2>
+                    <p>Explora el entorno demo con pacientes ficticios, fórmulas automáticas y reportes listos para previsualizar, o solicita un recorrido guiado de 15 minutos por WhatsApp.</p>
+                </div>
+                <div class="closing-actions">
+                    <button type="button" class="btn btn-accent btn-lg" data-action="open-demo">Abrir demo en vivo</button>
+                    <a href="#" class="closing-link" id="demo-whatsapp-btn" target="_blank" rel="noopener">Solicitar demostración guiada</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand brand-footer">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <path d="M3.5 6.5L7.5 18L12 9L16.5 18L20.5 6.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">WLab</span>
+                </div>
+                <p class="footer-desc">
+                    Software de gestión para laboratorios clínicos y veterinarios. Velocidad local, trazabilidad ISO 15189 e inteligencia artificial aplicada.
+                </p>
+            </div>
+
+            <div>
+                <h4>Contacto comercial</h4>
+                <ul class="footer-links">
+                    <li><a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener">WhatsApp: +58 424-4105378</a></li>
+                    <li><a href="mailto:wdatosca@gmail.com">Correo: wdatosca@gmail.com</a></li>
+                    <li><span>Web: https://wlabapp.run</span></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Accesos rápidos</h4>
+                <ul class="footer-links">
+                    <li><a href="#videos">Videos demo</a></li>
+                    <li><a href="#modulos">Capacidades</a></li>
+                    <li><a href="#comparativa">Comparativa</a></li>
+                    <li><a href="#precios">Planes y precios</a></li>
+                    <li><a href="#faq">Preguntas frecuentes</a></li>
+                    <li><a href="admin/index.html">Acceso Gerencia</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="year-now">2026</span> WLab (wlabapp.run). Todos los derechos reservados.</span>
+            <span>Diseñado para laboratorios clínicos de alto rendimiento.</span>
+        </div>
+    </footer>
+
+    <!-- Acceso flotante WhatsApp discreto -->
+    <a href="#" class="whatsapp-float" id="float-whatsapp-btn" target="_blank" rel="noopener" aria-label="Chatear por WhatsApp">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.5L3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 20.5 11.8z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M9.2 9.4c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .5.4.8 1.2 1.5 2 1.9.2.1.4.1.5-.1l.6-.6c.2-.2.4-.2.6-.1l1.5.7c.3.1.4.3.4.5 0 .6-.3 1.2-.9 1.5-.6.3-1.5.3-2.7-.2-1.8-.8-3.4-2.4-4.2-4.2-.5-1.1-.4-2 .2-2.6z" fill="currentColor"/>
+        </svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <!-- Modal de Registro / Solicitud de Licencia -->
+    <div class="modal-backdrop" id="modal-registro" aria-hidden="true">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-registro-title">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-registro-title">Registrar mi laboratorio</h3>
+                    <p>Completa estos datos breves para activar tu prueba o suscripción.</p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+            </div>
+
+            <form id="form-registro" class="modal-form">
+                <div class="form-row">
+                    <label for="reg-lab">Nombre del laboratorio *</label>
+                    <input type="text" id="reg-lab" required placeholder="Ej. Laboratorio Clínico Santa Rosa">
+                </div>
+                <div class="form-row-2">
+                    <div class="form-row">
+                        <label for="reg-nombre">Tu nombre o bioanalista *</label>
+                        <input type="text" id="reg-nombre" required placeholder="Ej. Lic. Ana Pérez">
+                    </div>
+                    <div class="form-row">
+                        <label for="reg-ciudad">Ciudad / Estado *</label>
+                        <input type="text" id="reg-ciudad" required placeholder="Ej. Valencia, Carabobo">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-row">
+                        <label for="reg-plan">Plan de interés</label>
+                        <select id="reg-plan">
+                            <option value="Plan Anual ($200/año - Ahorra $40)">Plan Anual ($200/año)</option>
+                            <option value="Plan Mensual ($20/mes)">Plan Mensual ($20/mes)</option>
+                            <option value="Solo quiero probar el Demo primero">Solo demo o consulta</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <label for="reg-pago">Método de pago preferido</label>
+                        <select id="reg-pago">
+                            <option value="Pago Móvil">Pago Móvil</option>
+                            <option value="Transferencia Bancaria">Transferencia Bancaria</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <label for="reg-situacion">Situación actual del laboratorio</label>
+                    <select id="reg-situacion">
+                        <option value="Laboratorio en operación (cambio de sistema)">Laboratorio en operación (cambio de sistema)</option>
+                        <option value="Laboratorio nuevo / iniciando operaciones">Laboratorio nuevo o iniciando operaciones</option>
+                        <option value="Varias sedes / centro de diagnóstico">Varias sedes o centro de diagnóstico</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Enviar solicitud por WhatsApp
+                    </button>
+                    <button type="button" class="btn btn-outline btn-block" id="btn-enviar-correo">
+                        Enviar por correo (wdatosca@gmail.com)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Demo -->
+    <div class="modal-backdrop" id="modal-demo" aria-hidden="true">
+        <div class="modal-card modal-card-sm" role="dialog" aria-modal="true" aria-labelledby="modal-demo-title">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-demo-title">Acceso al demo en vivo</h3>
+                    <p>Explora WLab en tiempo real desde tu navegador.</p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+            </div>
+            <div class="demo-modal-body">
+                <div class="demo-cred-box">
+                    <div><strong>Entorno:</strong> <span id="demo-url-label">https://demo.wlabapp.run</span></div>
+                    <div><strong>Usuario demo:</strong> <code>demo</code> · <strong>Clave:</strong> <code>demo123</code></div>
+                </div>
+                <p class="demo-modal-note" id="demo-status-note">
+                    Puedes abrir el entorno demo si está activo en este momento, o pedirnos una demostración en vivo de 15 minutos por WhatsApp.
+                </p>
+                <div class="modal-actions">
+                    <a href="#" class="btn btn-primary btn-block" id="btn-ir-demo" target="_blank" rel="noopener">
+                        Abrir entorno demo
+                    </a>
+                    <a href="#" class="btn btn-outline btn-block" id="btn-pedir-demo-wa" target="_blank" rel="noopener">
+                        Pedir demo guiada por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reproductor de Video -->
+    <div class="modal-backdrop" id="modal-video" aria-hidden="true">
+        <div class="modal-card modal-card-video" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modal-video-title">Demostración en video</h3>
+                    <p id="modal-video-desc">Recorrido real de WLab.</p>
+                </div>
+                <button type="button" class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+            </div>
+            <div class="video-player-stage" id="video-player-stage">
+                <!-- Reproductor MP4 / YouTube o vista previa si el clip aún está pendiente -->
+            </div>
+            <div class="video-modal-footer">
+                <button type="button" class="btn btn-primary btn-sm" data-action="open-demo">
+                    Probarlo en el demo en vivo
+                </button>
+                <a href="#" class="btn btn-outline btn-sm" id="video-whatsapp-btn" target="_blank" rel="noopener">
+                    Consultar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
