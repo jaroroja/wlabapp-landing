@@ -1,0 +1,13 @@
+{
+  "name": "wlabapp-landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WLab landing page static server for Google Cloud Run",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
